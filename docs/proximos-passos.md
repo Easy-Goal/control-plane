@@ -43,6 +43,28 @@ Feita: [maquinas.md](maquinas.md). Antes de abrir na VPS, ainda falta:
 
 Evoluções: passkey, identidade por chave na instalação registrada, cópia externa dos eventos, comparar nós da tailnet com a lista de dispositivos e cifrar o segredo TOTP em disco.
 
+## Fatias 2 e 3: observabilidade dos provedores (decidido em 2026-11-25, começa depois de 01/12)
+
+O que torna o painel vendável: o cliente conecta as contas dele e vê tudo, local ou na VPS.
+
+**Fatia 2, leitura dos provedores (funciona com o painel local, sem VPS):** o painel busca pela API de cada provedor, com o
+token guardado no cofre. Hoje a "conexão de conta" é simulada e só o teste de conta da Vercel rodou com token real.
+
+| Ordem | Provedor | O que mostrar |
+|---|---|---|
+| 1 | Supabase (Management API) | projeto ativo ou pausado, tamanho do banco, conexões, último backup, avisos de cota |
+| 2 | Railway | serviços, deploy atual, estado, réplicas, uso |
+| 3 | Vercel | deploys por ambiente, versão em produção, proteção ligada |
+| 4 | GitHub | branches, PRs abertos, versão em produção × `develop` |
+
+Pronto quando: conexão de conta real pelo painel, linha deixa de ser hachurada, teste com token de verdade.
+
+**Fatia 3, envio (exige máquina sempre ligada, ou seja, a VPS):** etapa O2 (apps enviando ao OpenObserve pelo pacote de
+observabilidade), Umami, Uptime Kuma e alertas (O3). Em notebook ou WSL, o log se perde quando a máquina desliga.
+
+**Antes de vender:** OpenObserve é AGPL (rever a oferta como serviço), Tailscale Personal é de uso não comercial e o
+histórico do repositório tem nomes de clientes (ver [Distribuição](#distribuição)).
+
 ## Etapa 3: projetos e repositórios
 
 - Projeto dentro de cliente existente. Hoje um projeto novo só nasce com um cliente novo.
