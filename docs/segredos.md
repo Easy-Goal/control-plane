@@ -39,6 +39,8 @@ licença paga. O Infisical gratuito não tem nenhum dos dois.
 - A conta principal é o cliente declarado em `home_client`, no `workspace.toml`. Sem isso, é o primeiro de `secrets.toml`. Ela nunca passa por offboard.
 - Segredo compartilhado (`[[client.shared]]`) **não** tem caminho próprio: o `rotate` grava o mesmo valor no caminho
   de cada membro.
+- Projeto com `sync = false` no `secrets.toml`: a identidade `cp-sync-<cliente>` não o lê. Use quando outra ferramenta leva os
+  segredos aos destinos.
 - Dev nunca lê prod: isolamento validado (leitura de prod, escrita e leitura de policies dão 403 e aparecem no audit).
 
 ## Subir o cofre local
@@ -185,6 +187,7 @@ unseal                                  abre o cofre depois de reiniciar (chaves
 plan | apply                            policies + AppRoles (runtime e sync) + import de .env + migração de layout
 keys <cli>/<proj>/<env>                 nomes e versão (nunca valores)
 secret gen|set <cli>/<proj>/<env> CHAVE [--if-missing] [--bytes N] [--stdin]
+secret rm <cli>/<proj>/<env> CHAVE [--yes CHAVE]   exclui numa nova versão (as anteriores ainda guardam o valor)
 run <identidade> -- <cmd>               injeta os segredos do ambiente no processo (dev local)
 provider set <cli> <prov> [campo=valor ...] [--stdin campo] [--expires AAAA-MM-DD]
 provider list <cli>                     provedores e campos (sem valores)
